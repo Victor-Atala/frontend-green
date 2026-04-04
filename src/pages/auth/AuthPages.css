@@ -1,0 +1,239 @@
+/* ── Auth Pages Shared Styles ── */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  padding-top: 88px;
+  transition: background 0.3s;
+}
+
+/* Verde en modo claro */
+.auth-page.green { background: var(--green-primary); }
+
+/* Negro en modo oscuro */
+[data-theme="dark"] .auth-page.green { background: var(--black); }
+
+/* ── Card ── */
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Logo ── */
+.auth-logo-wrap {
+  width: 88px;
+  height: 88px;
+  background: var(--black);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .auth-logo-wrap { background: #2a2a2a; }
+
+.auth-logo-dark { width: 64px; height: 64px; object-fit: contain; }
+.auth-logo-light { width: 80px; height: 60px; object-fit: contain; }
+
+/* ── Heading ── */
+.auth-heading {
+  font-size: clamp(24px, 6vw, 40px);
+  font-weight: 800;
+  color: var(--black);
+  margin-bottom: 8px;
+  text-align: center;
+  transition: color 0.3s;
+  line-height: 1.15;
+}
+[data-theme="dark"] .auth-heading { color: var(--white); }
+.auth-heading-light { color: var(--white); }
+
+/* ── Form ── */
+.auth-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Messages ── */
+.auth-error {
+  background: rgba(229,62,62,0.12);
+  color: #c53030;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+.auth-success {
+  background: rgba(73,183,22,0.18);
+  color: #166534;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+[data-theme="dark"] .auth-success {
+  background: rgba(73,183,22,0.22);
+  color: #86efac;
+}
+
+/* ── Dev token (solo sin SMTP) ── */
+.auth-dev-token {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0,0,0,0.07);
+  border: 2px dashed rgba(0,0,0,0.22);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+[data-theme="dark"] .auth-dev-token {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.2);
+}
+.auth-dev-token-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--black);
+  opacity: 0.55;
+}
+[data-theme="dark"] .auth-dev-token-label { color: var(--white); }
+.auth-dev-token-code {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: var(--black);
+}
+[data-theme="dark"] .auth-dev-token-code { color: var(--white); }
+
+/* ── Link ── */
+.auth-link {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--black);
+  text-decoration: none;
+  align-self: flex-start;
+  margin-top: -4px;
+  transition: opacity 0.2s, color 0.3s;
+}
+.auth-link:hover { opacity: 0.6; }
+[data-theme="dark"] .auth-link { color: var(--white); }
+
+/* ── Actions ── */
+.auth-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  width: 100%;
+}
+
+/* ── Token col (RecoverPassword) ── */
+.auth-token-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Botón "Solicitar token" — siempre blanco con texto negro */
+.auth-token-btn {
+  width: 100%;
+  padding: 12px 20px;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.auth-token-btn:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
+.auth-token-btn:active:not(:disabled) { transform: scale(0.97); }
+.auth-token-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Labels en dark */
+[data-theme="dark"] .gf-input-label { color: var(--white); }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TOP BAR — flecha atrás + toggle de tema
+   Usa position:fixed, pero los botones deben verse sobre cualquier fondo.
+   Solución: borde blanco semitransparente + fondo blanco semitransparente
+   para que sean visibles tanto en verde como en negro.
+───────────────────────────────────────────────────────────────────────── */
+.auth-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  z-index: 200;
+  /* sin background propio — los botones se ven solos */
+}
+
+.auth-icon-btn {
+  border: 2.5px solid rgba(0,0,0,0.35);
+  background: rgba(255,255,255,0.55);
+  cursor: pointer;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background 0.2s, transform 0.15s, border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* sombra para que se vea sobre cualquier fondo */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+.auth-icon-btn:hover {
+  background: rgba(255,255,255,0.85);
+  transform: scale(1.08);
+}
+.auth-icon-btn:active { transform: scale(0.93); }
+
+/* En modo oscuro los botones invierten a oscuro con borde blanco */
+[data-theme="dark"] .auth-icon-btn {
+  background: rgba(0,0,0,0.55);
+  border-color: rgba(255,255,255,0.4);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+[data-theme="dark"] .auth-icon-btn:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  .auth-page { padding: 16px 12px; padding-top: 78px; }
+  .auth-logo-wrap { width: 72px; height: 72px; }
+  .auth-logo-dark { width: 52px; height: 52px; }
+  .auth-heading { font-size: 22px; }
+  .auth-form { gap: 12px; }
+  .auth-dev-token-code { font-size: 22px; letter-spacing: 5px; }
+}

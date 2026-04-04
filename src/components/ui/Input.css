@@ -1,0 +1,75 @@
+.gf-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.gf-input-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.gf-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.gf-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.gf-input:focus {
+  border-color: var(--green-dark);
+  box-shadow: 0 0 0 3px rgba(73, 183, 22, 0.2);
+}
+
+.gf-input.has-icon { padding-left: 44px; }
+
+.gf-input.read-only {
+  background: var(--input-bg);
+  cursor: default;
+  padding-right: 44px;
+}
+
+.gf-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.gf-input-eye,
+.gf-input-edit-btn {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.gf-input-eye:hover,
+.gf-input-edit-btn:hover {
+  color: var(--text-primary);
+  background: rgba(0,0,0,0.06);
+}

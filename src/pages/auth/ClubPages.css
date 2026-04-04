@@ -1,0 +1,94 @@
+.clubpage-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+}
+
+.clubpage-form-panel {
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.clubpage-form-panel.dark {
+  background: var(--black);
+}
+
+[data-theme="dark"] .clubpage-form-panel.dark {
+  background: #0a0a0a;
+}
+
+.clubpage-title {
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 900;
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
+
+.clubpage-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+/* Override label color for dark bg */
+.clubpage-form-panel.dark .gf-input-label { color: var(--white); }
+
+.clubpage-list-panel {
+  background: var(--gray-200);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+[data-theme="dark"] .clubpage-list-panel { background: #1a1a1a; }
+
+.clubpage-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.clubpage-list-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  align-self: flex-start;
+}
+
+.clubpage-club-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.clubpage-club-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+  padding: 8px 0;
+  background: none;
+  border: none;
+  cursor: default;
+  text-align: left;
+  border-radius: var(--radius);
+  transition: background 0.15s;
+}
+
+.clubpage-club-row.clickable { cursor: pointer; padding: 12px; }
+.clubpage-club-row.clickable:hover { background: rgba(0,0,0,0.06); }
+.clubpage-club-row.active { background: rgba(73, 183, 22, 0.15); }
+
+@media (max-width: 700px) {
+  .clubpage-layout { grid-template-columns: 1fr; }
+  .clubpage-list-panel { padding: 24px 20px; }
+  .clubpage-form-panel { padding: 32px 20px; }
+}

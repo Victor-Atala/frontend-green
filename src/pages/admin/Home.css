@@ -1,0 +1,80 @@
+.home-page {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: calc(100vh - 60px);
+}
+
+.home-top-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.home-section-title {
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 900;
+  color: var(--text-primary);
+  opacity: 0.7;
+  letter-spacing: 0.05em;
+}
+
+.home-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.home-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.home-dropdown-btn:hover {
+  border-color: var(--green-dark);
+  box-shadow: 0 0 0 3px rgba(73,183,22,0.15);
+}
+
+.home-export-group {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.home-export-btn {
+  padding: 8px 14px;
+  background: var(--green-dark);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.home-export-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.home-chart-container {
+  background: #0d1f0d;
+  border-radius: var(--radius);
+  padding: 20px 12px 12px;
+  flex: 1;
+  min-height: 280px;
+}

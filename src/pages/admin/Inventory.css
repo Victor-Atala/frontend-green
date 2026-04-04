@@ -1,0 +1,205 @@
+.inv-page {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: calc(100vh - 60px);
+}
+
+.inv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.inv-title {
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 900;
+  color: var(--green-dark);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.inv-tab-dropdown {
+  min-width: 180px;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.inv-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.inv-search-input {
+  border: none;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+}
+
+.inv-search-input::placeholder { color: var(--text-muted); }
+
+.inv-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-dark);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.inv-add-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* Table */
+.inv-table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.inv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.inv-table th {
+  background: var(--table-header);
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.inv-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.inv-table tr:last-child td { border-bottom: none; }
+.inv-table tr:hover td { background: var(--table-row-hover); }
+
+.inv-product-icon { font-size: 22px; }
+
+.inv-recipe-link {
+  background: none;
+  border: none;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+.inv-recipe-link:hover { opacity: 0.7; }
+
+.inv-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s, background 0.15s;
+}
+.inv-icon-btn:hover { color: var(--text-primary); background: var(--table-row-hover); }
+.inv-icon-btn.danger:hover { color: var(--red); background: var(--red-light); }
+
+/* Modal content */
+.inv-modal-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  letter-spacing: 0.04em;
+}
+
+.inv-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.inv-modal-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inv-modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.inv-textarea-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gf-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--input-bg);
+  border: 2px solid var(--input-border);
+  border-radius: var(--radius);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+.gf-textarea:focus { border-color: var(--green-dark); }
+.gf-textarea[readonly] { opacity: 0.7; }
+
+.gf-input-edit-btn-inline {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 6px;
+  transition: color 0.15s;
+}
+.gf-input-edit-btn-inline:hover { color: var(--text-primary); }
+
+@media (max-width: 600px) {
+  .inv-modal-grid { grid-template-columns: 1fr; }
+}

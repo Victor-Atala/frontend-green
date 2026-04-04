@@ -1,0 +1,168 @@
+/* ── Employee Login ── */
+.emp-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  padding-top: 88px;
+  transition: background 0.3s;
+}
+
+/* Modo claro → verde */
+.emp-login-light { background: var(--green-primary); }
+/* Modo oscuro → negro */
+.emp-login-dark  { background: var(--black); }
+
+.emp-login-card {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.emp-login-logo { height: 72px; object-fit: contain; }
+
+.emp-login-title {
+  font-size: clamp(32px, 7vw, 52px);
+  font-weight: 800;
+  text-align: center;
+  transition: color 0.3s;
+}
+.emp-login-light .emp-login-title { color: var(--black); }
+.emp-login-dark  .emp-login-title { color: var(--white); }
+
+.emp-login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.emp-login-field { display: flex; flex-direction: column; gap: 6px; }
+
+.emp-login-label {
+  font-size: 15px;
+  font-weight: 700;
+  transition: color 0.3s;
+}
+.emp-login-light .emp-login-label { color: var(--black); }
+.emp-login-dark  .emp-login-label { color: var(--white); }
+
+.emp-login-input {
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--white);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--black);
+  outline: none;
+  letter-spacing: 0.12em;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.emp-login-hint {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: color 0.3s;
+  text-align: center;
+}
+.emp-login-light .emp-login-hint { color: rgba(0,0,0,0.65); }
+.emp-login-dark  .emp-login-hint { color: rgba(255,255,255,0.65); }
+
+.emp-login-error {
+  background: rgba(229,62,62,0.15);
+  color: #c53030;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+.emp-login-dark .emp-login-error { color: #fc8181; }
+
+.emp-login-btn {
+  width: 100%;
+  max-width: 300px;
+  align-self: center;
+  padding: 16px 32px;
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.2s, transform 0.15s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  -webkit-tap-highlight-color: transparent;
+}
+.emp-login-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.emp-login-btn:active:not(:disabled) { transform: scale(0.97); }
+.emp-login-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TOP BAR — misma solución que AuthPages.css:
+   borde + fondo semitransparente que se ve sobre verde Y sobre negro.
+───────────────────────────────────────────────────────────────────────── */
+.emp-login-top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  z-index: 200;
+}
+
+.emp-login-icon-btn {
+  /* Fondo blanco semitransparente + borde oscuro → visible sobre verde */
+  border: 2.5px solid rgba(0,0,0,0.35);
+  background: rgba(255,255,255,0.55);
+  color: #000000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.emp-login-icon-btn:hover {
+  background: rgba(255,255,255,0.85);
+  transform: scale(1.08);
+}
+.emp-login-icon-btn:active { transform: scale(0.93); }
+
+/* En modo oscuro → fondo oscuro, borde e ícono claros */
+.emp-login-dark .emp-login-icon-btn {
+  background: rgba(0,0,0,0.55);
+  border-color: rgba(255,255,255,0.4);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.emp-login-dark .emp-login-icon-btn:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  .emp-login-page { padding: 16px 12px; padding-top: 78px; }
+  .emp-login-logo { height: 56px; }
+  .emp-login-title { font-size: 28px; }
+}

@@ -1,0 +1,63 @@
+.ac-page {
+  background: var(--green-primary);
+  min-height: calc(100vh - 58px);
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+[data-theme="dark"] .ac-page { background: var(--bg); }
+
+.ac-title { font-size: 24px; font-weight: 800; color: var(--black); text-align: center; }
+[data-theme="dark"] .ac-title { color: var(--white); }
+
+.ac-layout {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1;
+}
+@media (max-width: 640px) { .ac-layout { grid-template-columns: 1fr; } }
+
+.ac-left, .ac-right { display: flex; flex-direction: column; gap: 14px; }
+
+.ac-label { font-size: 14px; font-weight: 800; color: var(--black); display: block; margin-bottom: 4px; }
+[data-theme="dark"] .ac-label { color: var(--white); }
+
+.ac-field { display: flex; flex-direction: column; }
+
+.ac-input {
+  width: 100%; padding: 12px 16px;
+  background: var(--white); border: none; border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--black); outline: none;
+}
+
+.ac-select-wrap { position: relative; display: flex; align-items: center; }
+.ac-select {
+  appearance: none; width: 100%; padding: 12px 36px 12px 16px;
+  background: var(--white); border: none; border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 700;
+  color: var(--black); cursor: pointer; outline: none;
+}
+.ac-chevron { position: absolute; right: 14px; pointer-events: none; color: #666; }
+
+.ac-observations {
+  width: 100%; padding: 14px 16px;
+  background: var(--white); border: none; border-radius: var(--radius);
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--black); outline: none; resize: vertical; min-height: 130px;
+}
+
+.ac-saved {
+  font-size: 14px; font-weight: 700; color: #166534;
+  background: rgba(73,183,22,0.15); padding: 10px 14px;
+  border-radius: var(--radius-sm); text-align: center;
+}
+
+.ac-finalize-btn {
+  align-self: flex-end;
+  padding: 14px 36px;
+  background: var(--white); color: var(--black);
+  border: none; border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif; font-size: 20px; font-weight: 900;
+  cursor: pointer; box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  transition: opacity 0.2s, transform 0.15s;
+}
+.ac-finalize-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+.ac-finalize-btn:disabled { opacity: 0.5; cursor: not-allowed; }

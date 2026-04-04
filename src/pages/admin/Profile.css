@@ -1,0 +1,89 @@
+.profile-page {
+  padding: 28px 24px;
+  max-width: 640px;
+}
+
+.profile-title {
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.profile-name {
+  color: var(--green-dark);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-password-btn {
+  display: inline-block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--green-dark);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0;
+  margin-top: 4px;
+  text-decoration: underline;
+  transition: opacity 0.2s;
+}
+.profile-password-btn:hover { opacity: 0.7; }
+
+.profile-notif-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.profile-notif-btn:hover {
+  border-color: var(--green-dark);
+  box-shadow: 0 0 0 3px rgba(73,183,22,0.15);
+}
+
+.profile-notif-status {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Notification modal */
+.notif-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notif-modal-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.notif-modal-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.notif-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}

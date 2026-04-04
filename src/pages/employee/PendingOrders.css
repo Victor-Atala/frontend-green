@@ -1,0 +1,80 @@
+.po-page {
+  background: var(--green-primary);
+  min-height: calc(100vh - 58px);
+  padding: 16px; display: flex; flex-direction: column; gap: 14px;
+}
+[data-theme="dark"] .po-page { background: var(--bg); }
+
+.po-title { font-size: 22px; font-weight: 800; color: var(--black); text-align: center; }
+[data-theme="dark"] .po-title { color: var(--white); }
+
+.po-search-row { display: flex; justify-content: flex-end; }
+.po-search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--green-dark); border-radius: var(--radius-sm);
+  padding: 9px 14px; min-width: 220px; color: white;
+}
+.po-search-inp {
+  border: none; background: transparent;
+  font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 600;
+  color: white; outline: none; width: 100%;
+}
+.po-search-inp::placeholder { color: rgba(255,255,255,0.7); }
+
+.po-table-wrap {
+  flex: 1; overflow-x: auto;
+  background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+}
+.po-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.po-table th {
+  background: var(--table-header); padding: 11px 12px;
+  text-align: left; font-weight: 800; font-size: 12px;
+  color: var(--text-secondary); border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.po-table td {
+  padding: 11px 12px; border-bottom: 1px solid var(--border);
+  color: var(--text-primary); vertical-align: middle;
+}
+.po-table tr:last-child td { border-bottom: none; }
+.po-table tr:hover td { background: var(--table-row-hover); }
+
+.po-items-cell { display: flex; align-items: flex-start; gap: 8px; }
+.po-edit-btn {
+  background: none; border: none; cursor: pointer; color: var(--text-muted);
+  padding: 3px; border-radius: 4px; flex-shrink: 0; display: flex;
+  transition: color 0.15s;
+}
+.po-edit-btn:hover { color: var(--green-dark); }
+
+/* Status select */
+.po-status-wrap { position: relative; display: inline-flex; align-items: center; }
+.po-status-select {
+  appearance: none;
+  padding: 6px 28px 6px 10px;
+  background: color-mix(in srgb, var(--status-color) 15%, transparent);
+  color: var(--status-color);
+  border: 1.5px solid var(--status-color);
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 800;
+  cursor: pointer; outline: none; min-width: 110px;
+}
+.po-status-chevron { position: absolute; right: 8px; pointer-events: none; color: var(--status-color); }
+
+.po-status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: color-mix(in srgb, var(--status-color) 12%, transparent);
+  color: var(--status-color);
+  border-radius: 999px;
+  font-size: 12px; font-weight: 800;
+}
+
+.po-total { font-weight: 800; color: var(--green-dark); }
+.po-obs { font-size: 12px; color: var(--text-muted); max-width: 140px; }
+
+.po-pay-btn {
+  background: none; border: none; cursor: pointer; color: var(--text-primary);
+  padding: 4px; border-radius: 50%; display: flex;
+  transition: color 0.15s, background 0.15s;
+}
+.po-pay-btn:hover { color: var(--green-dark); background: rgba(73,183,22,0.1); }

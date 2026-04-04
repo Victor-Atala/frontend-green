@@ -1,0 +1,211 @@
+.tablepage {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: calc(100vh - 60px);
+}
+
+.tablepage-title {
+  font-size: clamp(18px, 3.5vw, 26px);
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.tablepage-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tablepage-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  min-width: 200px;
+}
+
+.tablepage-search-input {
+  border: none;
+  background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+}
+.tablepage-search-input::placeholder { color: var(--text-muted); }
+
+.tablepage-filter-wrap {
+  position: relative;
+  margin-left: auto;
+}
+
+.tablepage-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-dark);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.tablepage-filter-btn:hover { opacity: 0.88; }
+
+.tablepage-filter-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  min-width: 200px;
+  overflow: hidden;
+}
+
+.tablepage-filter-opt {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: left;
+  transition: background 0.15s;
+}
+.tablepage-filter-opt:hover { background: var(--table-row-hover); }
+.tablepage-filter-opt.active { background: rgba(73,183,22,0.12); color: var(--green-dark); }
+
+/* Table */
+.tablepage-table-wrap {
+  flex: 1;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tablepage-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tablepage-table th {
+  background: var(--table-header);
+  padding: 12px 14px;
+  text-align: left;
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tablepage-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.tablepage-table tr:last-child td { border-bottom: none; }
+.tablepage-table tr:hover td { background: var(--table-row-hover); }
+
+.tablepage-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Loyalty level badge */
+.loyalty-level-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lvl-color) 18%, transparent);
+  color: var(--lvl-color);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+/* Loyalty legend */
+.loyalty-legend {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* Ticket inline edit */
+.ticket-inline-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+
+.ticket-inline-input {
+  padding: 6px 10px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  outline: none;
+  width: 100%;
+}
+.ticket-inline-input:focus { border-color: var(--green-dark); }
+
+.ticket-save-btn {
+  padding: 5px 10px;
+  background: var(--green-dark);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.ticket-save-btn:hover { opacity: 0.85; }
+
+/* Action icon buttons reuse from Inventory */
+.inv-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.15s, background 0.15s;
+}
+.inv-icon-btn:hover { color: var(--text-primary); background: var(--table-row-hover); }
+.inv-icon-btn.danger:hover { color: var(--red); background: var(--red-light); }
+.inv-icon-btn.success { color: var(--green-dark); }
+.inv-icon-btn.success:hover { background: rgba(73,183,22,0.1); }

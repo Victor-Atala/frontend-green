@@ -1,0 +1,131 @@
+.shift-page {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.shift-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* Status ring */
+.shift-status-ring {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.4s, border-color 0.4s;
+}
+
+.shift-status-ring.active {
+  border: 5px solid var(--green-dark);
+  box-shadow: 0 0 0 8px rgba(73,183,22,0.12), 0 0 32px rgba(73,183,22,0.2);
+}
+
+.shift-status-ring.inactive {
+  border: 5px solid var(--gray-400);
+  box-shadow: 0 0 0 8px rgba(170,170,170,0.08);
+}
+
+.shift-status-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.shift-status-icon { font-size: 40px; }
+
+.shift-status-label {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+/* Info */
+.shift-info { text-align: center; }
+
+.shift-name {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.shift-role, .shift-branch {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.shift-last-change {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Toggle button */
+.shift-toggle-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.shift-toggle-btn:hover:not(:disabled) { opacity: 0.88; transform: translateY(-1px); }
+.shift-toggle-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.shift-toggle-btn.activate { background: var(--green-dark); color: white; }
+.shift-toggle-btn.deactivate { background: rgba(229,62,62,0.1); color: var(--red); border: 2px solid rgba(229,62,62,0.2); }
+
+/* Permissions */
+.shift-perms {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.shift-perms-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.shift-perm-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+.shift-perm-row:last-child { border-bottom: none; }
+
+.shift-perm-val { font-weight: 800; }
+.shift-perm-val.yes { color: var(--green-dark); }
+.shift-perm-val.no { color: var(--red); }
