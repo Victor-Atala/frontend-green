@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useClub } from '../../context/ClubContext.jsx'
 import EmployeeLayout from '../../components/layout/EmployeeLayout.jsx'
 import Modal from '../../components/ui/Modal.jsx'
+import { productService } from '../../services/api.js'
 import './OrderEntry.css'
 
 const TABS = ['Productos primos', 'Recetas', 'Combos']
@@ -81,6 +82,18 @@ function InlineDropdown({ options, value, onChange }) {
   )
 }
 
+function ProductImage({ item }) {
+  const image = item.imageUrl || item.image_url || item.image || item.photoUrl || item.photo
+
+  return image ? (
+    <img className="order-item-image" src={image} alt="" />
+  ) : (
+    <span className="order-item-image-placeholder" aria-hidden="true">
+      {item.name?.charAt(0).toUpperCase()}
+    </span>
+  )
+}
+
 export default function OrderEntry() {
   const navigate = useNavigate()
   const { club } = useClub()
@@ -94,6 +107,21 @@ export default function OrderEntry() {
   const currentItems = (items[tab] || []).filter(i =>
     i.name.toLowerCase().includes(search.toLowerCase())
   )
+
+  useEffect(() => {
+    if (!club?.id) return
+
+    let cancelled = false
+    productService.getAll(club.id)
+      .then(({ data }) => {
+        if (!cancelled && Array.isArray(data)) {
+          setItems(previous => ({ ...previous, 'Productos primos': data }))
+        }
+      })
+      .catch(() => {})
+
+    return () => { cancelled = true }
+  }, [club?.id])
 
   const cartRow = (id) => cart.find(x => x.id === id)
 
@@ -183,13 +211,13 @@ export default function OrderEntry() {
                 const row = cartRow(item.id)
                 return (
                   <tr key={item.id}>
-                    <td><span className="order-item-icon">🧴</span></td>
+                    <td><ProductImage item={item} /></td>
                     <td className="order-item-name-cell">
                       {item.name}
                       {item.variant && <span className="order-variant-tag">{item.variant}</span>}
                     </td>
                     <td>{item.volumePoints} pts</td>
-                    <td>${item.publicCost.toFixed(2)}</td>
+                    <td>${Number(item.publicCost || 0).toFixed(2)}</td>
                     {tab !== 'Combos' && (
                       <td>
                         <InlineDropdown

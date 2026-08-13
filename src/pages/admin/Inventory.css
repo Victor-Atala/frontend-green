@@ -149,6 +149,24 @@
   margin-bottom: 12px;
 }
 
+.inv-image-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inv-image-preview img {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
 .inv-modal-col {
   display: flex;
   flex-direction: column;

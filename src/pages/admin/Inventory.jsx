@@ -5,6 +5,7 @@ import Input from '../../components/ui/Input.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Modal from '../../components/ui/Modal.jsx'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.jsx'
+import { productService } from '../../services/api.js'
 import './Inventory.css'
 
 // ── Icons ──────────────────────────────────────────────────────────────────
@@ -35,8 +36,8 @@ const PlusIcon = () => (
 
 // ── Demo Data ──────────────────────────────────────────────────────────────
 const DEMO_PRODUCTS = [
-  { id: 1, name: 'Proteína (5kg)', volumePoints: 180, publicCost: 380, buyCost: 258.4, supplierDiscount: '32%', profitBase: '$102.6 (27%)', stock: 16 },
-  { id: 2, name: 'B12 (100 tabletas)', volumePoints: 65, publicCost: 180, buyCost: 121.6, supplierDiscount: '32%', profitBase: '$46.00 (12%)', stock: 16 },
+  { id: 1, name: 'Proteína (5kg)', volumePoints: 180, publicCost: 380, buyCost: 258.4, supplierDiscount: '32%', profitBase: '$102.6 (27%)', stock: 16, imageUrl: '' },
+  { id: 2, name: 'B12 (100 tabletas)', volumePoints: 65, publicCost: 180, buyCost: 121.6, supplierDiscount: '32%', profitBase: '$46.00 (12%)', stock: 16, imageUrl: '' },
 ]
 const DEMO_RECIPES = [
   { id: 1, name: 'Batido (1L)', volumePoints: 180, publicCost: 120, category: 'Bebida', quantity: '1 unidad', ingredients: 'Polvo de batido de galleta\nProteína\nManzana', recipe: 'Agrega dos cucharadas...\nColoca avena - - -' },
@@ -53,20 +54,20 @@ function ProductForm({ initial = {}, onSave, onCancel, isEdit }) {
     name: initial.name || '', volumePoints: initial.volumePoints || '',
     publicCost: initial.publicCost || '', buyCost: initial.buyCost || '',
     supplierDiscount: initial.supplierDiscount || '', profitBase: initial.profitBase || '',
-    stock: initial.stock || '',
+    stock: initial.stock || '', imageUrl: initial.imageUrl || initial.image_url || initial.image || '',
   })
   const [editField, setEditField] = useState({})
   const [loading, setLoading] = useState(false)
   const set = k => e => setForm(f => ({ ...f, [k]: e.target.value }))
   const toggleEdit = k => setEditField(f => ({ ...f, [k]: !f[k] }))
   const fields = [
-    { k: 'name', label: 'Nombre del producto' },
-    { k: 'volumePoints', label: 'Puntos de volumen' },
-    { k: 'publicCost', label: 'Costo público', type: 'number' },
-    { k: 'buyCost', label: 'Costo compra', type: 'number' },
-    { k: 'supplierDiscount', label: 'Descuento proveedor' },
-    { k: 'profitBase', label: 'Base de ganancia' },
-    { k: 'stock', label: 'Stock', type: 'number' },
+    { k: 'name', label: 'Nombre del producto', placeholder: 'Ej. Proteína de chocolate' },
+    { k: 'volumePoints', label: 'Puntos de volumen', type: 'number', inputMode: 'numeric', placeholder: 'Ej. 180' },
+    { k: 'publicCost', label: 'Costo público', type: 'number', inputMode: 'decimal', placeholder: 'Ej. 380.00' },
+    { k: 'buyCost', label: 'Costo compra', type: 'number', inputMode: 'decimal', placeholder: 'Ej. 258.40' },
+    { k: 'supplierDiscount', label: 'Descuento proveedor', placeholder: 'Ej. 32%' },
+    { k: 'profitBase', label: 'Base de ganancia', placeholder: 'Ej. $102.60 (27%)' },
+    { k: 'stock', label: 'Stock', type: 'number', inputMode: 'numeric', placeholder: 'Ej. 16' },
   ]
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -77,11 +78,28 @@ function ProductForm({ initial = {}, onSave, onCancel, isEdit }) {
     <form onSubmit={handleSubmit}>
       <h3 className="inv-modal-title">{isEdit ? 'EDITAR PRODUCTO' : 'REGISTRAR PRODUCTO'}</h3>
       <div className="inv-modal-grid">
-        {fields.map(({ k, label, type = 'text' }) => (
-          <Input key={k} label={label} type={type} value={form[k]} onChange={set(k)}
+        {fields.map(({ k, label, type = 'text', placeholder, inputMode }) => (
+          <Input key={k} label={label} type={type} value={form[k]} placeholder={placeholder}
+            inputMode={inputMode}
+            autoFocus={!isEdit && k === 'name'} onChange={set(k)}
             readOnly={isEdit && !editField[k]} onEdit={isEdit ? () => toggleEdit(k) : undefined} required />
         ))}
+        <Input
+          label="Imagen del producto"
+          type="url"
+          value={form.imageUrl}
+          placeholder="https://ejemplo.com/producto.jpg"
+          onChange={set('imageUrl')}
+          readOnly={isEdit && !editField.imageUrl}
+          onEdit={isEdit ? () => toggleEdit('imageUrl') : undefined}
+        />
       </div>
+      {form.imageUrl && (
+        <div className="inv-image-preview">
+          <img src={form.imageUrl} alt="Vista previa del producto" />
+          <span>Vista previa</span>
+        </div>
+      )}
       <div className="inv-modal-actions">
         <Button type="button" variant="ghost" onClick={onCancel}>Cancelar</Button>
         <Button type="submit" variant="secondary" loading={loading}>{isEdit ? 'Guardar' : 'Registrar'}</Button>
@@ -193,6 +211,19 @@ export default function Inventory() {
 
   const TABS = ['Ingrediente primo', 'Recetas', 'Combos']
 
+  useEffect(() => {
+    if (!club?.id) return
+
+    let cancelled = false
+    productService.getAll(club.id)
+      .then(({ data }) => {
+        if (!cancelled && Array.isArray(data)) setProducts(data)
+      })
+      .catch(() => {})
+
+    return () => { cancelled = true }
+  }, [club?.id])
+
   const filteredProducts = products.filter(p => p.name.toLowerCase().includes(search.toLowerCase()))
   const filteredRecipes = recipes.filter(r => r.name.toLowerCase().includes(search.toLowerCase()))
   const filteredCombos = combos.filter(c => c.name.toLowerCase().includes(search.toLowerCase()))
@@ -206,8 +237,26 @@ export default function Inventory() {
   }
 
   const saveProduct = async (form) => {
-    if (modal === 'add') setProducts(p => [...p, { ...form, id: Date.now() }])
-    else setProducts(p => p.map(x => x.id === modal.id ? { ...x, ...form } : x))
+    const data = {
+      ...form,
+      volumePoints: Number(form.volumePoints) || 0,
+      publicCost: Number(form.publicCost) || 0,
+      buyCost: Number(form.buyCost) || 0,
+      stock: Number(form.stock) || 0,
+      clubId: club?.id,
+    }
+
+    if (club?.id) {
+      const response = modal === 'add'
+        ? await productService.create(data)
+        : await productService.update(modal.id, data)
+      if (modal === 'add') setProducts(p => [...p, response.data])
+      else setProducts(p => p.map(x => x.id === modal.id ? response.data : x))
+    } else if (modal === 'add') {
+      setProducts(p => [...p, { ...data, id: Date.now() }])
+    } else {
+      setProducts(p => p.map(x => x.id === modal.id ? { ...x, ...data } : x))
+    }
     setModal(null)
   }
   const saveRecipe = async (form) => {
