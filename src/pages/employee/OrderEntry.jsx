@@ -81,6 +81,18 @@ function InlineDropdown({ options, value, onChange }) {
   )
 }
 
+function ProductImage({ item }) {
+  const image = item.imageUrl || item.image_url || item.image || item.photoUrl || item.photo
+
+  return image ? (
+    <img className="order-item-image" src={image} alt="" />
+  ) : (
+    <span className="order-item-image-placeholder" aria-hidden="true">
+      {item.name?.charAt(0).toUpperCase()}
+    </span>
+  )
+}
+
 export default function OrderEntry() {
   const navigate = useNavigate()
   const { club } = useClub()
@@ -183,7 +195,7 @@ export default function OrderEntry() {
                 const row = cartRow(item.id)
                 return (
                   <tr key={item.id}>
-                    <td><span className="order-item-icon">🧴</span></td>
+                    <td><ProductImage item={item} /></td>
                     <td className="order-item-name-cell">
                       {item.name}
                       {item.variant && <span className="order-variant-tag">{item.variant}</span>}

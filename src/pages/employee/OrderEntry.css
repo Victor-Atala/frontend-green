@@ -98,7 +98,27 @@
 .order-table tr:last-child td { border-bottom: none; }
 .order-table tr:hover td { background: var(--table-row-hover); }
 
-.order-item-icon { font-size: 22px; }
+.order-item-image,
+.order-item-image-placeholder {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.order-item-image {
+  object-fit: cover;
+}
+
+.order-item-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green-primary);
+  color: var(--green-dark);
+  font-size: 18px;
+  font-weight: 900;
+}
 .order-item-name-cell { font-weight: 700; }
 .order-variant-tag {
   display: inline-block;
