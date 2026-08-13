@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useClub } from '../../context/ClubContext.jsx'
 import EmployeeLayout from '../../components/layout/EmployeeLayout.jsx'
 import Modal from '../../components/ui/Modal.jsx'
+import { productService } from '../../services/api.js'
 import './OrderEntry.css'
 
 const TABS = ['Productos primos', 'Recetas', 'Combos']
@@ -107,6 +108,21 @@ export default function OrderEntry() {
     i.name.toLowerCase().includes(search.toLowerCase())
   )
 
+  useEffect(() => {
+    if (!club?.id) return
+
+    let cancelled = false
+    productService.getAll(club.id)
+      .then(({ data }) => {
+        if (!cancelled && Array.isArray(data)) {
+          setItems(previous => ({ ...previous, 'Productos primos': data }))
+        }
+      })
+      .catch(() => {})
+
+    return () => { cancelled = true }
+  }, [club?.id])
+
   const cartRow = (id) => cart.find(x => x.id === id)
 
   const addItem = (item) => {
@@ -201,7 +217,7 @@ export default function OrderEntry() {
                       {item.variant && <span className="order-variant-tag">{item.variant}</span>}
                     </td>
                     <td>{item.volumePoints} pts</td>
-                    <td>${item.publicCost.toFixed(2)}</td>
+                    <td>${Number(item.publicCost || 0).toFixed(2)}</td>
                     {tab !== 'Combos' && (
                       <td>
                         <InlineDropdown
