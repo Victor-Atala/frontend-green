@@ -5,6 +5,7 @@ import Input from '../../components/ui/Input.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Modal from '../../components/ui/Modal.jsx'
 import ConfirmDialog from '../../components/ui/ConfirmDialog.jsx'
+import { productService } from '../../services/api.js'
 import './Inventory.css'
 
 // ── Icons ──────────────────────────────────────────────────────────────────
@@ -182,7 +183,7 @@ function ComboForm({ initial = {}, onSave, onCancel, isEdit }) {
 export default function Inventory() {
   const { club } = useClub()
   const [tab, setTab] = useState('Ingrediente primo')
-  const [products, setProducts] = useState(DEMO_PRODUCTS)
+  const [products, setProducts] = useState([])
   const [recipes, setRecipes] = useState(DEMO_RECIPES)
   const [combos, setCombos] = useState(DEMO_COMBOS)
   const [search, setSearch] = useState('')
@@ -193,21 +194,56 @@ export default function Inventory() {
 
   const TABS = ['Ingrediente primo', 'Recetas', 'Combos']
 
+  useEffect(() => {
+    if (!club?.id) return
+
+    let cancelled = false
+    productService.getAll(club.id)
+      .then(({ data }) => {
+        if (!cancelled) setProducts(data)
+      })
+      .catch(error => {
+        console.error('No se pudieron cargar los productos:', error)
+        if (!cancelled) setProducts([])
+      })
+
+    return () => { cancelled = true }
+  }, [club?.id])
+
   const filteredProducts = products.filter(p => p.name.toLowerCase().includes(search.toLowerCase()))
   const filteredRecipes = recipes.filter(r => r.name.toLowerCase().includes(search.toLowerCase()))
   const filteredCombos = combos.filter(c => c.name.toLowerCase().includes(search.toLowerCase()))
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
     setDeleting(true)
-    if (tab === 'Ingrediente primo') setProducts(p => p.filter(x => x.id !== deleteTarget.id))
-    if (tab === 'Recetas') setRecipes(r => r.filter(x => x.id !== deleteTarget.id))
-    if (tab === 'Combos') setCombos(c => c.filter(x => x.id !== deleteTarget.id))
-    setDeleteTarget(null); setDeleting(false)
+    try {
+      if (tab === 'Ingrediente primo') {
+        await productService.remove(deleteTarget.id, club.id)
+        setProducts(p => p.filter(x => x.id !== deleteTarget.id))
+      }
+      if (tab === 'Recetas') setRecipes(r => r.filter(x => x.id !== deleteTarget.id))
+      if (tab === 'Combos') setCombos(c => c.filter(x => x.id !== deleteTarget.id))
+      setDeleteTarget(null)
+    } finally {
+      setDeleting(false)
+    }
   }
 
   const saveProduct = async (form) => {
-    if (modal === 'add') setProducts(p => [...p, { ...form, id: Date.now() }])
-    else setProducts(p => p.map(x => x.id === modal.id ? { ...x, ...form } : x))
+    const data = {
+      ...form,
+      volumePoints: Number(form.volumePoints) || 0,
+      publicCost: Number(form.publicCost),
+      buyCost: Number(form.buyCost),
+      stock: Number(form.stock) || 0,
+      clubId: club.id,
+    }
+    const response = modal === 'add'
+      ? await productService.create(data)
+      : await productService.update(modal.id, data, club.id)
+
+    if (modal === 'add') setProducts(p => [...p, response.data])
+    else setProducts(p => p.map(x => x.id === modal.id ? response.data : x))
     setModal(null)
   }
   const saveRecipe = async (form) => {

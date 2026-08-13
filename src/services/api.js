@@ -51,8 +51,8 @@ export const staffService = {
 export const productService = {
   getAll: (clubId) => api.get(`/products?clubId=${clubId}`),
   create: (data) => api.post('/products', data),
-  update: (id, data) => api.put(`/products/${id}`, data),
-  remove: (id) => api.delete(`/products/${id}`),
+  update: (id, data, clubId) => api.put(`/products/${id}?clubId=${clubId}`, data),
+  remove: (id, clubId) => api.delete(`/products/${id}?clubId=${clubId}`),
 }
 
 // ── Inventory: Recipes ────────────────────────────────
